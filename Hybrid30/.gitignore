@@ -1,0 +1,4 @@
+*.npz
+.pbi/
+*.abf
+*.platform

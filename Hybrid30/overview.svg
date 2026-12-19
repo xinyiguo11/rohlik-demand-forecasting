@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="405" viewBox="0 0 1080 405"><rect width="1080" height="405" rx="16" fill="#f0f5f7"/><g font-family="Segoe UI,Microsoft YaHei,sans-serif" fill="#173d55">
+<text x="30" y="43" font-size="26">七仓销量预测   /   2024.04.22 – 06.02</text>
+<text x="30" y="78" font-size="18">三轮历史测试    ·    142,931 条记录    ·    F 组较 B 组降低 0.354 个百分点</text>
+<text x="30" y="127" font-size="19">各组 WAPE   ·   越低越好</text>
+<text x="555" y="127" font-size="19">各仓误差降幅   ·   B − F（百分点）</text>
+<text x="30" y="173" font-size="16">A  直接等权</text>
+<rect x="145" y="160" width="257.05" height="15" rx="3" fill="#527696"/>
+<text x="412.0466334384" y="173" font-size="16">19.773%</text>
+<text x="30" y="212" font-size="16">B  直接加权</text>
+<rect x="145" y="199" width="257.18" height="15" rx="3" fill="#527696"/>
+<text x="412.18220234980004" y="212" font-size="16">19.783%</text>
+<text x="30" y="251" font-size="16">C  递归 LGB</text>
+<rect x="145" y="238" width="287.19" height="15" rx="3" fill="#527696"/>
+<text x="442.1879878725" y="251" font-size="16">22.091%</text>
+<text x="30" y="290" font-size="16">D  递归 XGB</text>
+<rect x="145" y="277" width="291.86" height="15" rx="3" fill="#527696"/>
+<text x="446.86308805550004" y="290" font-size="16">22.451%</text>
+<text x="30" y="329" font-size="16">E  双路等权</text>
+<rect x="145" y="316" width="257.70" height="15" rx="3" fill="#527696"/>
+<text x="412.69810392299996" y="329" font-size="16">19.823%</text>
+<text x="30" y="368" font-size="16">F  双路加权</text>
+<rect x="145" y="355" width="252.58" height="15" rx="3" fill="#087f83"/>
+<text x="407.5849663194" y="368" font-size="16">19.430%</text>
+<text x="555" y="173" font-size="16">Brno_1</text>
+<rect x="670" y="160" width="91.15" height="15" rx="3" fill="#087f83"/>
+<text x="771.14" y="173" font-size="16">0.268</text>
+<text x="555" y="206" font-size="16">Budapest_1</text>
+<rect x="670" y="193" width="317.13" height="15" rx="3" fill="#087f83"/>
+<text x="997.13" y="206" font-size="16">0.933</text>
+<text x="555" y="239" font-size="16">Frankfurt_1</text>
+<rect x="670" y="226" width="82.82" height="15" rx="3" fill="#087f83"/>
+<text x="762.83" y="239" font-size="16">0.244</text>
+<text x="555" y="272" font-size="16">Munich_1</text>
+<rect x="670" y="259" width="186.8" height="15" rx="3" fill="#087f83"/>
+<text x="866.8" y="272" font-size="16">0.549</text>
+<text x="555" y="305" font-size="16">Prague_1</text>
+<rect x="670" y="292" width="52.24" height="15" rx="3" fill="#087f83"/>
+<text x="732.24" y="305" font-size="16">0.154</text>
+<text x="555" y="338" font-size="16">Prague_2</text>
+<rect x="670" y="325" width="56.24" height="15" rx="3" fill="#087f83"/>
+<text x="736.25" y="338" font-size="16">0.165</text>
+<text x="555" y="371" font-size="16">Prague_3</text>
+<rect x="670" y="358" width="134.1" height="15" rx="3" fill="#087f83"/>
+<text x="814.09" y="371" font-size="16">0.394</text>
+</g></svg>

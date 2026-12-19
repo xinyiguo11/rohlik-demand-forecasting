@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE6EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'商品明细   /   可按预计销量排序'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173D55'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "预测"
+                    }
+                  },
+                  "Property": "仓库"
+                }
+              },
+              "queryRef": "预测.仓库",
+              "nativeQueryRef": "仓库"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "预测"
+                    }
+                  },
+                  "Property": "编号"
+                }
+              },
+              "queryRef": "预测.编号",
+              "nativeQueryRef": "编号"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "预测"
+                    }
+                  },
+                  "Property": "商品"
+                }
+              },
+              "queryRef": "预测.商品",
+              "nativeQueryRef": "商品"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "预测"
+                    }
+                  },
+                  "Property": "预计销量"
+                }
+              },
+              "queryRef": "预测.预计销量",
+              "nativeQueryRef": "预计销量"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "预测"
+                    }
+                  },
+                  "Property": "官方指定行"
+                }
+              },
+              "queryRef": "预测.官方指定行",
+              "nativeQueryRef": "官方指定行"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "预测"
+                    }
+                  },
+                  "Property": "补齐行数"
+                }
+              },
+              "queryRef": "预测.补齐行数",
+              "nativeQueryRef": "补齐行数"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "name": "2392516f214d42afb9f0",
+  "position": {
+    "x": 24,
+    "y": 602,
+    "width": 1140,
+    "height": 326,
+    "z": 9,
+    "tabOrder": 9
+  }
+}

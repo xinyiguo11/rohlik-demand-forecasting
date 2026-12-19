@@ -1,5 +1,9 @@
 # Rohlik 生鲜电商需求预测与补货决策
 
+**新增 · 七仓销量预测**　[六组实验与 Power BI 报表](Hybrid30/) · [测试结果](Hybrid30/RESULTS.md) · [可编辑 PBIP 源文件](Hybrid30/PowerBI/)
+
+![七仓销量预测实验汇总](Hybrid30/overview.svg)
+
 **Demand forecasting & replenishment for online grocery retail**  
 `Python 3.12`　`pandas`　`SQLite`　`LightGBM`　`Power BI`
 

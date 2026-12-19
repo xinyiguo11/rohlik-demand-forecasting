@@ -1,0 +1,435 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"测试\",\"预测\",\"步长\",\"方案\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "zh-CN",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "717fff57-4fc2-448b-aae1-1715be520af6",
+        "fromColumn": "天数",
+        "fromTable": "测试",
+        "toColumn": "第几天",
+        "toTable": "步长"
+      },
+      {
+        "name": "49833c56-2ac8-4273-9c5c-155923e5f5ae",
+        "fromColumn": "天数",
+        "fromTable": "预测",
+        "toColumn": "第几天",
+        "toTable": "步长"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "测试",
+        "columns": [
+          {
+            "name": "仓库",
+            "dataType": "string",
+            "lineageTag": "447e0c73-7efc-40ea-85ca-1f45ef0167db",
+            "sourceColumn": "warehouse",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "日期",
+            "dataType": "string",
+            "lineageTag": "01ce7227-ffae-49bf-9c93-a1f2c3ff5b27",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "天数",
+            "dataType": "int64",
+            "lineageTag": "ee0a5a1b-42d9-44f0-980e-9ece51cdf977",
+            "sourceColumn": "h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "编号",
+            "dataType": "int64",
+            "lineageTag": "034aed57-31a6-45e3-8c5b-07266c085fdd",
+            "sourceColumn": "unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "测试起点",
+            "dataType": "string",
+            "lineageTag": "bb9d4e73-deb0-424c-862d-0092402e5c66",
+            "sourceColumn": "origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "需求类型",
+            "dataType": "string",
+            "lineageTag": "615a7700-db81-4d4e-972f-6c8c36704810",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "实际",
+            "dataType": "double",
+            "lineageTag": "cbc61df0-c1ab-40b6-8e53-d01464e8c020",
+            "sourceColumn": "actual",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "A",
+            "dataType": "double",
+            "lineageTag": "1ff24079-9f5b-4780-bdf9-663841e2c39e",
+            "sourceColumn": "A",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "B",
+            "dataType": "double",
+            "lineageTag": "fdffc59f-d1b8-413b-ad10-1e1e364268cf",
+            "sourceColumn": "B",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "C",
+            "dataType": "double",
+            "lineageTag": "516b7753-e52d-4908-a2f2-9a6123bd2f52",
+            "sourceColumn": "C",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "D",
+            "dataType": "double",
+            "lineageTag": "40bd2e28-50df-46fe-bf97-36c68cecd921",
+            "sourceColumn": "D",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "E",
+            "dataType": "double",
+            "lineageTag": "7a71b1fb-652d-444a-a1b1-d4ee33e456bf",
+            "sourceColumn": "E",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "F",
+            "dataType": "double",
+            "lineageTag": "65db8a87-bd73-4b6c-ba79-55dbc2e5ca40",
+            "sourceColumn": "F",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "2e0d120f-6046-4985-850b-344847815e8b",
+        "measures": [
+          {
+            "name": "实际销量",
+            "expression": "SUM('测试'[实际])",
+            "formatString": "#,0",
+            "lineageTag": "750c66f6-26b6-467e-a42b-cff1d1a8d423"
+          },
+          {
+            "name": "预测销量",
+            "expression": "SUM('测试'[F])",
+            "formatString": "#,0",
+            "lineageTag": "1d9f1595-8c88-4d54-b67e-87ae8591261d"
+          },
+          {
+            "name": "A 误差",
+            "expression": "DIVIDE(SUMX('测试', ABS('测试'[A]-'测试'[实际])), [实际销量])",
+            "formatString": "0.000%",
+            "lineageTag": "220a5720-5e08-486f-b8a4-7bb6a378f726"
+          },
+          {
+            "name": "B 误差",
+            "expression": "DIVIDE(SUMX('测试', ABS('测试'[B]-'测试'[实际])), [实际销量])",
+            "formatString": "0.000%",
+            "lineageTag": "c27413d7-43ea-4d23-97d5-1c712e35d037"
+          },
+          {
+            "name": "C 误差",
+            "expression": "DIVIDE(SUMX('测试', ABS('测试'[C]-'测试'[实际])), [实际销量])",
+            "formatString": "0.000%",
+            "lineageTag": "7d32a3ca-5b9b-4a69-820e-5cd5caeb955b"
+          },
+          {
+            "name": "D 误差",
+            "expression": "DIVIDE(SUMX('测试', ABS('测试'[D]-'测试'[实际])), [实际销量])",
+            "formatString": "0.000%",
+            "lineageTag": "5bcf7e04-bf1e-4b2a-a59f-dd9d60c701aa"
+          },
+          {
+            "name": "E 误差",
+            "expression": "DIVIDE(SUMX('测试', ABS('测试'[E]-'测试'[实际])), [实际销量])",
+            "formatString": "0.000%",
+            "lineageTag": "92608d8f-1ec6-4738-81e8-02c3ec77da3e"
+          },
+          {
+            "name": "F 误差",
+            "expression": "DIVIDE(SUMX('测试', ABS('测试'[F]-'测试'[实际])), [实际销量])",
+            "formatString": "0.000%",
+            "lineageTag": "56f2d63a-b3c0-45c6-affa-8b77be67324e"
+          },
+          {
+            "name": "模型 WAPE",
+            "expression": "SWITCH(LEFT(SELECTEDVALUE('方案'[模型]),1),\"A\",[A 误差],\"B\",[B 误差],\"C\",[C 误差],\"D\",[D 误差],\"E\",[E 误差],\"F\",[F 误差])",
+            "formatString": "0.000%",
+            "lineageTag": "a440efd3-4575-4e72-b651-2fbcd704ed30"
+          },
+          {
+            "name": "误差降幅",
+            "expression": "100*([B 误差]-[F 误差])",
+            "formatString": "0.000",
+            "lineageTag": "428b924b-c96c-4200-a44d-043a519796a1"
+          },
+          {
+            "name": "预测偏差",
+            "expression": "DIVIDE([预测销量]-[实际销量],[实际销量])",
+            "formatString": "+0.000%;-0.000%;0.000%",
+            "lineageTag": "233305e7-a2ce-4207-9f4d-6e601d1f6d67"
+          },
+          {
+            "name": "样本行数",
+            "expression": "COUNTROWS('测试')",
+            "formatString": "#,0",
+            "lineageTag": "afb90dc5-e7df-4eb3-bf9c-6a9746a1332e"
+          },
+          {
+            "name": "样本行数展示",
+            "expression": "FORMAT([样本行数], \"#,0\")",
+            "formatString": "General",
+            "lineageTag": "3e26f442-0f6d-4f44-82c4-6fd4c60d819c"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "测试",
+            "mode": "import",
+            "source": {
+              "expression": "let src = Table.PromoteHeaders(Csv.Document(File.Contents(ForecastFolder & \"\\backtest.csv\"), [Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]), rows = Table.SelectRows(src, each [date] >= \"2024-04-22\"), selected = Table.SelectColumns(rows,{\"warehouse\",\"date\",\"h\",\"unique_id\",\"origin\",\"segment\",\"actual\",\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"}), typed = Table.TransformColumnTypes(selected,{{\"warehouse\",type text},{\"date\",type text},{\"h\",Int64.Type},{\"unique_id\",Int64.Type},{\"origin\",type text},{\"segment\",type text},{\"actual\",type number},{\"A\",type number},{\"B\",type number},{\"C\",type number},{\"D\",type number},{\"E\",type number},{\"F\",type number}},\"en-US\") in typed",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "预测",
+        "columns": [
+          {
+            "name": "仓库",
+            "dataType": "string",
+            "lineageTag": "0b51ca3f-91ba-4f03-8744-9642de63da39",
+            "sourceColumn": "warehouse",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "日期",
+            "dataType": "string",
+            "lineageTag": "8d3c7bdd-bf02-41dd-b1eb-a1164a85079a",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "天数",
+            "dataType": "int64",
+            "lineageTag": "c6e616d1-fc75-4189-93cb-ce618042fc31",
+            "sourceColumn": "h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "编号",
+            "dataType": "int64",
+            "lineageTag": "0b23be23-b4ff-498e-b1f7-4565cb157055",
+            "sourceColumn": "unique_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "商品",
+            "dataType": "string",
+            "lineageTag": "919efc4b-c304-46b3-a5bc-8454184ea062",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "指定",
+            "dataType": "int64",
+            "lineageTag": "17e9548f-9b5e-4197-b272-c7b3e3adeca6",
+            "sourceColumn": "official",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "间隔",
+            "dataType": "int64",
+            "lineageTag": "612c3e85-5606-4005-b0ec-6a12d6111493",
+            "sourceColumn": "gap",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "F",
+            "dataType": "double",
+            "lineageTag": "152592ba-9773-45df-9151-7def8ee231ab",
+            "sourceColumn": "F",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "714a88ac-7ca2-4c7f-b0ac-3a1ddf53f114",
+        "measures": [
+          {
+            "name": "预计销量",
+            "expression": "SUM('预测'[F])",
+            "formatString": "#,0",
+            "lineageTag": "c507f09b-2eff-4407-b39c-fe0346ffaf08"
+          },
+          {
+            "name": "仓商品数",
+            "expression": "DISTINCTCOUNT('预测'[编号])",
+            "formatString": "#,0",
+            "lineageTag": "71604dd3-85da-4694-aa60-3dbb1fa9005d"
+          },
+          {
+            "name": "预测行数",
+            "expression": "COUNTROWS('预测')",
+            "formatString": "#,0",
+            "lineageTag": "02a2d39f-744a-480a-aafc-5948338de269"
+          },
+          {
+            "name": "官方指定行",
+            "expression": "CALCULATE([预测行数],'预测'[指定]=1)",
+            "formatString": "#,0",
+            "lineageTag": "4db4e17a-7014-4683-b16a-014144894619"
+          },
+          {
+            "name": "补齐行数",
+            "expression": "[预测行数]-[官方指定行]",
+            "formatString": "#,0",
+            "lineageTag": "d0d6e8ce-335c-4142-b146-75a3b4e98092"
+          },
+          {
+            "name": "仓商品数展示",
+            "expression": "FORMAT([仓商品数], \"#,0\")",
+            "formatString": "General",
+            "lineageTag": "49613515-6c05-471b-8661-f0eae8c7c506"
+          },
+          {
+            "name": "预测行数展示",
+            "expression": "FORMAT([预测行数], \"#,0\")",
+            "formatString": "General",
+            "lineageTag": "a9d3f4f3-4432-42a1-81c9-66367fb0dd3b"
+          },
+          {
+            "name": "官方指定行展示",
+            "expression": "FORMAT([官方指定行], \"#,0\")",
+            "formatString": "General",
+            "lineageTag": "3fcd76cf-923f-4df9-b9ed-46b16152a4b1"
+          },
+          {
+            "name": "补齐行数展示",
+            "expression": "FORMAT([补齐行数], \"#,0\")",
+            "formatString": "General",
+            "lineageTag": "84aa740e-ab75-4a6a-8ccf-140e985f9a0d"
+          },
+          {
+            "name": "预计销量展示",
+            "expression": "FORMAT([预计销量], \"#,0\")",
+            "formatString": "General",
+            "lineageTag": "b95d770d-a272-4cfd-b79e-85443b45e3b2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "预测",
+            "mode": "import",
+            "source": {
+              "expression": "let src = Table.PromoteHeaders(Csv.Document(File.Contents(ForecastFolder & \"\\all_14d.csv\"), [Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]), rows = src, selected = Table.SelectColumns(rows,{\"warehouse\",\"date\",\"h\",\"unique_id\",\"name\",\"official\",\"gap\",\"F\"}), typed = Table.TransformColumnTypes(selected,{{\"warehouse\",type text},{\"date\",type text},{\"h\",Int64.Type},{\"unique_id\",Int64.Type},{\"name\",type text},{\"official\",Int64.Type},{\"gap\",Int64.Type},{\"F\",type number}},\"en-US\") in typed",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "步长",
+        "columns": [
+          {
+            "name": "第几天",
+            "dataType": "int64",
+            "lineageTag": "5a2124c7-1787-43bb-b569-f64a551c5647",
+            "sourceColumn": "h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "权重",
+            "dataType": "double",
+            "lineageTag": "879c2bbe-8c09-429b-b21f-7f6e1e581085",
+            "sourceColumn": "F_recursive",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "93801bd3-a226-4646-9767-bd1d2d64bddc",
+        "measures": [
+          {
+            "name": "递归权重",
+            "expression": "AVERAGE('步长'[权重])",
+            "formatString": "0%",
+            "lineageTag": "c26bc0b1-46a0-4cb2-bd04-909bd9a08d34"
+          },
+          {
+            "name": "直接权重",
+            "expression": "1-[递归权重]",
+            "formatString": "0%",
+            "lineageTag": "1c2c80c6-712b-43ef-890f-eb3bdc859b3a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "步长",
+            "mode": "import",
+            "source": {
+              "expression": "let src = Table.PromoteHeaders(Csv.Document(File.Contents(ForecastFolder & \"\\weights.csv\"), [Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),[PromoteAllScalars=true]), rows = src, selected = Table.SelectColumns(rows,{\"h\",\"F_recursive\"}), typed = Table.TransformColumnTypes(selected,{{\"h\",Int64.Type},{\"F_recursive\",type number}},\"en-US\") in typed",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "方案",
+        "columns": [
+          {
+            "name": "模型",
+            "dataType": "string",
+            "lineageTag": "638025ea-8079-4729-bf9e-6c140e1b2a16",
+            "sourceColumn": "类型",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "c5e58e72-2526-4b0c-8495-b2ffb0dfd3c4",
+        "partitions": [
+          {
+            "name": "方案",
+            "mode": "import",
+            "source": {
+              "expression": "#table(type table [类型=text],{{\"A  直接等权\"},{\"B  直接加权\"},{\"C  递归 LGB\"},{\"D  递归 XGB\"},{\"E  双路等权\"},{\"F  双路加权\"}})",
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ForecastFolder",
+        "kind": "m",
+        "expression": "\"C:\\Rohlik\\Hybrid30\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

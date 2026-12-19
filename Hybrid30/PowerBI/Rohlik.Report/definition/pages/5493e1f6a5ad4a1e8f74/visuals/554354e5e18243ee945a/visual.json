@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE6EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'需求类型   /   不同样本规模下的表现'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#173D55'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "测试"
+                    }
+                  },
+                  "Property": "需求类型"
+                }
+              },
+              "queryRef": "测试.需求类型",
+              "nativeQueryRef": "需求类型"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "测试"
+                    }
+                  },
+                  "Property": "样本行数"
+                }
+              },
+              "queryRef": "测试.样本行数",
+              "nativeQueryRef": "样本行数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "测试"
+                    }
+                  },
+                  "Property": "B 误差"
+                }
+              },
+              "queryRef": "测试.B 误差",
+              "nativeQueryRef": "B 误差"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "测试"
+                    }
+                  },
+                  "Property": "F 误差"
+                }
+              },
+              "queryRef": "测试.F 误差",
+              "nativeQueryRef": "F 误差"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "测试"
+                    }
+                  },
+                  "Property": "预测偏差"
+                }
+              },
+              "queryRef": "测试.预测偏差",
+              "nativeQueryRef": "预测偏差"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "name": "554354e5e18243ee945a",
+  "position": {
+    "x": 808,
+    "y": 604,
+    "width": 768,
+    "height": 324,
+    "z": 10,
+    "tabOrder": 10
+  }
+}

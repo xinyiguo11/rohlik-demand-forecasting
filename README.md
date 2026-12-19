@@ -1,4 +1,4 @@
-# Rohlik 生鲜电商需求预测
+# 基于机器学习与多模型融合的生鲜电商需求预测
 
 **七仓未来 14 天销量预测与 Power BI 分析**
 `Python` · `pandas` · `NumPy` · `LightGBM` · `XGBoost` · `Power Query` · `DAX`

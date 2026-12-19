@@ -6,7 +6,7 @@
 
 ## 本地复现
 
-1. 按[数据准备](../data/README.md)取得官方文件。本扩展还需 solution.csv 用于对齐模板。将文件放入仓库 data/raw/rohlik 或设置 ROHLIK_DATA 指向 CSV 文件夹。
+1. 按[数据准备](../data/README.md)取得官方文件。将文件放入仓库 data/raw/rohlik 或设置 ROHLIK_DATA 指向 CSV 文件夹。
 2. 在 Windows 的 Python 3.11 环境中进入 Hybrid30，依次执行以下命令。直接模型复用已有 npz 缓存，换数据或参数时请用全新工作目录。
 3. 用 Power BI Desktop 打开 PowerBI/Rohlik.pbip。在「转换数据 → 管理参数」将 ForecastFolder 改为本机 Hybrid30 文件夹的绝对路径（末尾不加反斜杠），应用并刷新。三个输入是 backtest.csv、all_14d.csv、weights.csv。可另存为 PBIX。公开项目不含逐行数据、缓存或账号设置。
 
@@ -24,7 +24,7 @@ python report.py
 
 ## 来源和改造
 
-- [LGreig，第 1 名](https://www.kaggle.com/competitions/rohlik-sales-forecasting-challenge-v2/writeups/golden-1st-place-solution) 按预测步长分别训练 LightGBM、XGBoost。这里继承 Champion28 的直接模型实现，包括同类商品相对价格、折扣、可售率和订单量条件均值。等权只是本次设定。
+- [LGreig，第 1 名](https://www.kaggle.com/competitions/rohlik-sales-forecasting-challenge-v2/writeups/golden-1st-place-solution) 按预测步长分别训练 LightGBM、XGBoost。本项目的直接模型使用多类特征，包括同类商品相对价格、折扣、可售率和订单量条件均值。等权只是本次设定。
 - [Farukcan Saglam（greysky），第 2 名](https://www.kaggle.com/competitions/rohlik-sales-forecasting-challenge-v2/discussion/563117) 在 2025-02-16 的获奖说明中介绍了滚动回填、平方根变换、价格与订单量修正、14 天价格基准及残差学习。作者使用 RealMLP、TabM、CatBoost、LightGBM、XGBoost 五种模型，并用最后两周验证。他曾尝试随机遮蔽部分特征，后来停用。
 - 本次只使用两种树模型。递归时，先用主价乘以一减最大折扣得到有效价。过去 14 天各日销量乘以当日与目标日有效价之比，再取有效均值，缺失时回退到近期均量或历史尺度。训练标签为实际销量平方根减基准平方根，预测时加回基准的平方根，截断为非负后平方。变换与基准的组合顺序是本项目选择。另按 1 至 7、14、21、28 天构造销量滞后、价格和订单量修正特征。两个递归模型分别回填各自预测值，更新 7 天统计、滞后和价格基准。起点前的长期统计保持固定，树模型原生处理缺失。没有复刻全部特征或神经网络。
 - 因递归路径同时加入了残差学习和新特征，A 对 E 衡量整条路径的增量，无法单独识别递归本身的贡献。

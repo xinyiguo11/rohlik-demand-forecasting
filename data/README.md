@@ -2,14 +2,16 @@
 
 从 [Rohlik Sales Forecasting Challenge v2 数据页](https://www.kaggle.com/competitions/rohlik-sales-forecasting-challenge-v2/data) 获取比赛包。登录 Kaggle，阅读并遵守[比赛规则](https://www.kaggle.com/competitions/rohlik-sales-forecasting-challenge-v2/rules)。如需接受条款，请本人确认。仓库不分发数据。
 
-将以下五个文件放入仓库的 `data/raw/rohlik/`。已有数据时设置环境变量 ROHLIK_ROOT，指向**包含 data 的上一级目录**。结果仍写入当前代码目录。
+将以下文件放在仓库的 `data/raw/rohlik/` 目录，或将环境变量 `ROHLIK_DATA` 指向直接包含这些 CSV 的文件夹。
 
-|文件|粒度与关键字段|用途|
-|---|---|---|
-|sales_train.csv|unique_id × date，warehouse、sales、availability、sell_price_main、type_0_discount 至 type_6_discount|日销量为目标。历史价格、折扣和可售程度用于特征。total_orders 为仓日数据，跨商品不可相加|
-|inventory.csv|unique_id 对应商品与仓库组合，含商品名及品类|商品属性和分组，不能据此还原每日库存|
-|calendar.csv|warehouse × date|关联日历，使用假定预测时已知的节假日信息|
-|test_weights.csv|商品权重|重点商品的历史 WMAE 辅助评价，不用于训练|
-|sales_test.csv|目标商品与日期|限定下一期官方请求行，不能作为已有真实销量|
+| 文件 | 用途 |
+|---|---|
+| sales_train.csv | 历史销售、价格、订单、促销和可售率 |
+| inventory.csv | 仓商品组合、商品名及品类 |
+| calendar.csv | 仓库日历、假期和闭店标志 |
+| sales_test.csv | 官方预测范围及给定的未来经营信息 |
+| solution.csv | 按官方模板校验预测键与输出顺序 |
 
-无需 solution.csv。数据缺行与记录为零分开处理。商品种数均按单仓 unique_id 去重。所有数值沿用比赛单位，估算销售价值为每日销量乘售价后求和。不要向仓库提交下载凭证、逐行结果或含数据的工作簿。
+本项目用总体 WAPE 比较模型，不使用 test_weights.csv。缺失销售记录不视为零销量。订单量不能跨商品直接求和。
+
+[返回预测项目](../Hybrid30/)

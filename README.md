@@ -1,8 +1,34 @@
 # Rohlik 生鲜电商需求预测与补货决策
 
-**新增 · 七仓销量预测**　[六组实验与 Power BI 报表](Hybrid30/) · [测试结果](Hybrid30/RESULTS.md) · [可编辑 PBIP 源文件](Hybrid30/PowerBI/)
+## 七仓销量预测 · Power BI 报表
 
-![七仓销量预测实验汇总](Hybrid30/overview.svg)
+对比六种预测方案，覆盖 7 个仓库、5,432 个仓商品组合。三轮历史测试中，直接与递归分步长加权方案的 **WAPE 为 19.430%**，比直接加权方案低 0.354 个百分点，七个仓库均有改善。
+
+[预测代码与复现步骤](Hybrid30/) · [六组测试结果](Hybrid30/RESULTS.md) · [Power BI 源项目](Hybrid30/PowerBI/) · [演示手册](Hybrid30/PowerBI/演示手册.md)
+
+以下三页从 Power BI Desktop 导出，点击图片可查看大图。如需切换仓库或筛选商品，请按复现步骤在 Power BI Desktop 中打开项目并刷新数据。
+
+### 01　预测表现
+
+![实际销量与预测销量、六组方案 WAPE、七仓及三轮测试误差](Hybrid30/previews/page-1.png)
+
+### 02　融合权重
+
+递归路径的权重从第 1 天的 50% 降至第 14 天的 15%。第 8 至 14 天，分步长加权比固定等权的 WAPE 低约 0.76 个百分点。
+
+![直接和递归预测权重、逐日误差及需求类型对比](Hybrid30/previews/page-2.png)
+
+### 03　七仓销量计划
+
+未来 14 天共有 76,048 条预测。其中 47,021 条有官方经营输入，另外 29,027 条使用历史估计。公开预览已遮盖商品明细，仅展示汇总。预测销量不等于采购量。
+
+![七仓预计销量、每日走势和预测覆盖范围，商品明细已遮盖](Hybrid30/previews/page-3.png)
+
+---
+
+## 单仓补货模拟 · Budapest_1
+
+以下为独立的单仓研究，包含库存成本和数量满足率模拟。两项研究的样本及测试条件不同，误差不宜直接比较。
 
 **Demand forecasting & replenishment for online grocery retail**  
 `Python 3.12`　`pandas`　`SQLite`　`LightGBM`　`Power BI`
